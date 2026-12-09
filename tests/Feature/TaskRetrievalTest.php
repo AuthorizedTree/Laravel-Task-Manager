@@ -236,6 +236,35 @@ class TaskRetrievalTest extends TestCase
         $this->assertDatabaseCount('tasks', 1);
     }
 
+    public function test_empty_dashboard_displays_empty_state(): void
+    {
+        $response = $this->get(
+            route('tasks.index')
+        );
+
+        $response->assertOk()
+            ->assertViewIs('tasks.index')
+            ->assertSeeText('No tasks found.');
+    }
+
+    public function test_dashboard_displays_task_information(): void
+    {
+        $this->createSampleTask([
+            'title' => 'Dashboard test task',
+            'description' => 'Dashboard test description',
+            'status' => Task::STATUS_COMPLETED,
+        ]);
+
+        $response = $this->get(
+            route('tasks.index')
+        );
+
+        $response->assertOk()
+            ->assertSeeText('Dashboard test task')
+            ->assertSeeText('Dashboard test description')
+            ->assertSeeText('Completed');
+    }
+
     public function test_task_title_is_escaped_in_dashboard(): void
     {
         $title = '<script>alert("test")</script>';
