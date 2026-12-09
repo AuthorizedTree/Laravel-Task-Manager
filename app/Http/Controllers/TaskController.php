@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Task;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class TaskController extends Controller
 {
@@ -14,7 +16,7 @@ class TaskController extends Controller
     /**
      * Display a listing of the tasks.
      */
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse|View
     {
         $tasks = Task::query()
             ->orderBy('position', 'asc')
@@ -22,27 +24,32 @@ class TaskController extends Controller
             ->orderBy('id', 'desc')
             ->get();
 
-        return response()->json([
-            'message' => 'Tasks retrieved successfully.',
-            'count' => $tasks->count(),
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Tasks retrieved successfully.',
+                'count' => $tasks->count(),
+                'tasks' => $tasks,
+            ]);
+        }
+
+        return view('tasks.index', [
             'tasks' => $tasks,
         ]);
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the form for creating a new task.
      */
-    public function create()
+    public function create(): View
     {
-        //
+        return view('tasks.create');
     }
 
     /**
      * Store a newly created task in storage.
      */
-    public function store(Request $request): JsonResponse
+    public function store(Request $request): JsonResponse|RedirectResponse
     {
-        // Validate the incoming request.
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
@@ -55,12 +62,9 @@ class TaskController extends Controller
             ],
         ]);
 
-        // Create the task within a database transaction.
         $task = DB::transaction(function () use ($validated) {
-            // Determine the next available task position.
             $nextPosition = (Task::max('position') ?? 0) + 1;
 
-            // Insert the new task into the database.
             return Task::create([
                 'title' => $validated['title'],
                 'description' => $validated['description'] ?? null,
@@ -69,20 +73,31 @@ class TaskController extends Controller
             ]);
         });
 
-        // Return the newly created task.
-        return response()->json([
-            'message' => 'Task created successfully.',
-            'task' => $task,
-        ], 201);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Task created successfully.',
+                'task' => $task,
+            ], 201);
+        }
+
+        return redirect()
+            ->route('tasks.index')
+            ->with('success', 'Task created successfully.');
     }
     
     /**
      * Show the form for editing the specified task.
      */
-    public function edit(Task $task): JsonResponse
+    public function edit(Request $request, Task $task): JsonResponse|View
     {
-        return response()->json([
-            'message' => 'Task retrieved successfully.',
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Task retrieved successfully.',
+                'task' => $task,
+            ]);
+        }
+
+        return view('tasks.edit', [
             'task' => $task,
         ]);
     }
@@ -90,9 +105,11 @@ class TaskController extends Controller
     /**
      * Update the specified task in storage.
      */
-    public function update(Request $request, Task $task): JsonResponse
+    public function update(
+        Request $request,
+        Task $task
+    ): JsonResponse|RedirectResponse
     {
-        // Validate the incoming request.
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
@@ -105,34 +122,44 @@ class TaskController extends Controller
             ],
         ]);
 
-        // Update the existing task.
         $task->update([
             'title' => $validated['title'],
             'description' => $validated['description'] ?? null,
             'status' => $validated['status'],
         ]);
 
-        // Reload the updated task from the database.
         $task->refresh();
 
-        // Return the updated task.
-        return response()->json([
-            'message' => 'Task updated successfully.',
-            'task' => $task,
-        ]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Task updated successfully.',
+                'task' => $task,
+            ]);
+        }
+
+        return redirect()
+            ->route('tasks.index')
+            ->with('success', 'Task updated successfully.');
     }
 
     /**
      * Remove the specified task from storage.
      */
-    public function destroy(Task $task): JsonResponse
+    public function destroy(
+        Request $request,
+        Task $task
+    ): JsonResponse|RedirectResponse
     {
-        // Delete the specified task from the database.
         $task->delete();
 
-        // Return a successful deletion response.
-        return response()->json([
-            'message' => 'Task deleted successfully.',
-        ]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Task deleted successfully.',
+            ]);
+        }
+
+        return redirect()
+            ->route('tasks.index')
+            ->with('success', 'Task deleted successfully.');
     }
 }
