@@ -3,16 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
+    
     /**
-     * Display a listing of the resource.
+     * Display a listing of the tasks.
      */
-    public function index()
+    public function index(): JsonResponse
     {
-        //
+        $tasks = Task::query()
+            ->orderBy('position', 'asc')
+            ->orderBy('created_at', 'desc')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return response()->json([
+            'message' => 'Tasks retrieved successfully.',
+            'count' => $tasks->count(),
+            'tasks' => $tasks,
+        ]);
     }
 
     /**
