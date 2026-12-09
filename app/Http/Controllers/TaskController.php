@@ -75,21 +75,51 @@ class TaskController extends Controller
             'task' => $task,
         ], 201);
     }
-
+    
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing the specified task.
      */
-    public function edit(Task $task)
+    public function edit(Task $task): JsonResponse
     {
-        //
+        return response()->json([
+            'message' => 'Task retrieved successfully.',
+            'task' => $task,
+        ]);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update the specified task in storage.
      */
-    public function update(Request $request, Task $task)
+    public function update(Request $request, Task $task): JsonResponse
     {
-        //
+        // Validate the incoming request.
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'status' => [
+                'required',
+                Rule::in([
+                    Task::STATUS_PENDING,
+                    Task::STATUS_COMPLETED,
+                ]),
+            ],
+        ]);
+
+        // Update the existing task.
+        $task->update([
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? null,
+            'status' => $validated['status'],
+        ]);
+
+        // Reload the updated task from the database.
+        $task->refresh();
+
+        // Return the updated task.
+        return response()->json([
+            'message' => 'Task updated successfully.',
+            'task' => $task,
+        ]);
     }
 
     /**
