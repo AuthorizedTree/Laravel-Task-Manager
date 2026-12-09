@@ -1,12 +1,14 @@
 @if ($errors->any())
 
-    <div class="alert alert-danger" role="alert">
+    <x-ui.alert
+        type="danger"
+        title="Please correct the following errors:"
+        :dismissible="false"
+        id="validationErrorSummary"
+        class="app-validation-summary"
+    >
 
-        <h2 class="h6 font-weight-bold">
-            Please correct the following errors:
-        </h2>
-
-        <ul class="mb-0">
+        <ul class="validation-error-list mb-0">
 
             @foreach ($errors->all() as $error)
 
@@ -16,6 +18,6 @@
 
         </ul>
 
-    </div>
+    </x-ui.alert>
 
 @endif

@@ -28,11 +28,16 @@
 
     {{-- Shared application content --}}
     <main id="main-content"
-          class="container py-4 flex-grow-1">
+        class="container py-4 flex-grow-1">
 
+        {{-- Centralized session notifications --}}
+        <x-ui.flash-messages />
+
+        {{-- Page-specific content --}}
         @yield('content')
 
     </main>
+
 
     {{-- Shared application footer --}}
     @include('partials.footer')
