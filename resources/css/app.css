@@ -604,3 +604,63 @@ Responsive Task Forms
         text-align: center;
     }
 }
+
+/*
+Task Editing Header
+*/
+
+.task-edit-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/*
+Task Metadata
+*/
+
+.task-edit-metadata {
+    background-color: #f8f9fa;
+    border: 1px solid var(--app-border);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.task-metadata-heading {
+    color: var(--app-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.task-metadata-label {
+    color: var(--app-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.task-metadata-value {
+    display: block;
+    color: var(--app-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/*
+Responsive Editing Form
+*/
+
+@media (max-width: 575.98px) {
+    .task-edit-metadata {
+        padding: 1rem;
+    }
+
+    .task-edit-card-heading {
+        gap: 0.5rem;
+    }
+}
