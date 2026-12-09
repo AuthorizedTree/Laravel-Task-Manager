@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Task</title>
+@extends('layouts.app')
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body>
+@section('title', 'Create Task')
+
+@section('content')
 
     <h1>Create Task</h1>
 
@@ -24,6 +19,7 @@
 
         <div>
             <label for="title">Task Title</label>
+
             <input
                 type="text"
                 id="title"
@@ -36,7 +32,11 @@
 
         <div>
             <label for="description">Description</label>
-            <textarea id="description" name="description">{{ old('description') }}</textarea>
+
+            <textarea
+                id="description"
+                name="description"
+            >{{ old('description') }}</textarea>
         </div>
 
         <div>
@@ -55,10 +55,13 @@
             </select>
         </div>
 
-        <button type="submit">Create Task</button>
+        <button type="submit">
+            Create Task
+        </button>
     </form>
 
-    <a href="{{ route('tasks.index') }}">Cancel</a>
+    <a href="{{ route('tasks.index') }}">
+        Cancel
+    </a>
 
-</body>
-</html>
+@endsection

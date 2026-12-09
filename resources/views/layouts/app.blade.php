@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'Dashboard') | Task Manager</title>
+
+    {{-- Application styles and JavaScript --}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    {{-- Optional page-specific styles --}}
+    @stack('styles')
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    {{-- Shared application content --}}
+    <main id="main-content"
+          class="container py-4 flex-grow-1">
+
+        @yield('content')
+
+    </main>
+
+    {{-- Shared application footer --}}
+    @include('partials.footer')
+
+    {{-- Optional page-specific scripts --}}
+    @stack('scripts')
+
+</body>
+</html>
