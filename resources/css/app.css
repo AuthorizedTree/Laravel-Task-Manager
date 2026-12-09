@@ -393,3 +393,214 @@ Responsive Dashboard
         padding: 3rem 1rem;
     }
 }
+
+/*
+Task Form Layout
+*/
+
+.task-form-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.back-to-dashboard {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--app-primary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.back-to-dashboard:hover {
+    color: #0056b3;
+    text-decoration: none;
+}
+
+.task-form-title {
+    color: var(--app-text);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+}
+
+.task-form-heading p {
+    font-size: 0.95rem;
+}
+
+/*
+Task Form Card
+*/
+
+.task-form-card {
+    border: 1px solid var(--app-border);
+    border-radius: 0.625rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
+    overflow: hidden;
+}
+
+.task-form-card .card-header {
+    padding: 1.5rem;
+}
+
+.task-form-card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+}
+
+.task-form-card .card-body {
+    padding: 1.5rem;
+}
+
+.task-form-card .card-footer {
+    padding: 1.25rem 1.5rem;
+}
+
+/*
+Form Controls
+*/
+
+.task-form-card .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.task-form-label {
+    color: var(--app-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.task-form-card .form-control,
+.task-form-card .custom-select {
+    font-size: 0.95rem;
+    border-color: #ced4da;
+    border-radius: 0.375rem;
+    padding: 0.625rem 0.875rem;
+    min-height: 44px;
+}
+
+.task-form-card input.form-control,
+.task-form-card .custom-select {
+    height: auto;
+}
+
+.task-form-card .custom-select {
+    padding-right: 2rem;
+}
+
+.task-form-card textarea.form-control {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.task-form-card .form-control:focus,
+.task-form-card .custom-select:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+}
+
+.task-form-card .form-control::placeholder {
+    color: #6c757d;
+}
+
+/*
+Field Validation
+*/
+
+.task-form-card .form-control.is-invalid,
+.task-form-card .custom-select.is-invalid {
+    border-color: var(--app-danger);
+    padding-right: 2.75rem;
+}
+
+.task-form-card .custom-select.is-invalid {
+    padding-right: 3.5rem;
+}
+
+.task-form-card .form-control.is-invalid:focus,
+.task-form-card .custom-select.is-invalid:focus {
+    border-color: var(--app-danger);
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+}
+
+.task-form-card .invalid-feedback {
+    font-size: 0.85rem;
+}
+
+/*
+Title Character Counter
+*/
+
+.title-help-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+#titleCharacterCount {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#titleCharacterCount.character-count-warning {
+    color: #946200 !important;
+    font-weight: 600;
+}
+
+#titleCharacterCount.character-count-limit {
+    color: var(--app-danger) !important;
+    font-weight: 600;
+}
+
+/*
+Form Actions
+*/
+
+.task-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.task-form-actions .btn {
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+}
+
+.task-form-actions .btn:disabled {
+    cursor: not-allowed;
+}
+
+/*
+Responsive Task Forms
+*/
+
+@media (max-width: 575.98px) {
+    .task-form-title {
+        font-size: 1.75rem;
+    }
+
+    .task-form-card .card-header,
+    .task-form-card .card-body,
+    .task-form-card .card-footer {
+        padding: 1rem;
+    }
+
+    .task-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .task-form-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
