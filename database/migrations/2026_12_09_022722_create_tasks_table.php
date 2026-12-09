@@ -1,11 +1,7 @@
-
 <?php
 
-// Provides Laravel's base migration functionality.
 use Illuminate\Database\Migrations\Migration;
-// Allows us to define database columns and their data types.
 use Illuminate\Database\Schema\Blueprint;
-// Provides methods for creating, modifying and deleting database tables.
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
