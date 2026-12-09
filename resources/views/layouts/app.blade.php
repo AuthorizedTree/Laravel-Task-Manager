@@ -10,6 +10,11 @@
 
     <title>@yield('title', 'Dashboard') | Task Manager</title>
 
+    {{-- Application favicon --}}
+    <link rel="icon"
+        type="image/svg+xml"
+        href="{{ asset('images/logo.svg') }}">
+
     {{-- Application styles and JavaScript --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -17,6 +22,9 @@
     @stack('styles')
 </head>
 <body class="d-flex flex-column min-vh-100">
+
+    {{-- Shared application navigation --}}
+    @include('partials.navbar')
 
     {{-- Shared application content --}}
     <main id="main-content"
