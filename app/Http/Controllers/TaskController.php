@@ -12,7 +12,6 @@ use Illuminate\View\View;
 
 class TaskController extends Controller
 {
-    
     /**
      * Display a listing of the tasks.
      */
@@ -84,7 +83,7 @@ class TaskController extends Controller
             ->route('tasks.index')
             ->with('success', 'Task created successfully.');
     }
-    
+
     /**
      * Show the form for editing the specified task.
      */
@@ -108,8 +107,7 @@ class TaskController extends Controller
     public function update(
         Request $request,
         Task $task
-    ): JsonResponse|RedirectResponse
-    {
+    ): JsonResponse|RedirectResponse {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
@@ -148,8 +146,7 @@ class TaskController extends Controller
     public function destroy(
         Request $request,
         Task $task
-    ): JsonResponse|RedirectResponse
-    {
+    ): JsonResponse|RedirectResponse {
         $task->delete();
 
         if ($request->expectsJson()) {

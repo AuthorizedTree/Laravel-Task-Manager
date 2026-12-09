@@ -20,7 +20,7 @@ return new class extends Migration
 
             $table->enum('status', [
                 'pending',
-                'completed'
+                'completed',
             ])->default('pending');
 
             $table->unsignedInteger('position')->default(0);

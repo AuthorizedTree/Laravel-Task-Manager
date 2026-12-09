@@ -13,6 +13,7 @@ class Task extends Model
      * Available task statuses.
      */
     public const STATUS_PENDING = 'pending';
+
     public const STATUS_COMPLETED = 'completed';
 
     /**
