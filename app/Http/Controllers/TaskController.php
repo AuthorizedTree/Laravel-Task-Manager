@@ -31,8 +31,19 @@ class TaskController extends Controller
             ]);
         }
 
+        $statistics = [
+            'total' => $tasks->count(),
+            'pending' => $tasks
+                ->where('status', Task::STATUS_PENDING)
+                ->count(),
+            'completed' => $tasks
+                ->where('status', Task::STATUS_COMPLETED)
+                ->count(),
+        ];
+
         return view('tasks.index', [
             'tasks' => $tasks,
+            'statistics' => $statistics,
         ]);
     }
 
