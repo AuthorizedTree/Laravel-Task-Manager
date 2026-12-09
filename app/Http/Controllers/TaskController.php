@@ -123,10 +123,16 @@ class TaskController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove the specified task from storage.
      */
-    public function destroy(Task $task)
+    public function destroy(Task $task): JsonResponse
     {
-        //
+        // Delete the specified task from the database.
+        $task->delete();
+
+        // Return a successful deletion response.
+        return response()->json([
+            'message' => 'Task deleted successfully.',
+        ]);
     }
 }
