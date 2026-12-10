@@ -815,3 +815,86 @@ Responsive Notifications
         font-size: 0.9rem;
     }
 }
+
+/*
+Responsive Layout Safeguards
+*/
+
+#main-content {
+    min-width: 0;
+}
+
+.task-form-wrapper,
+.task-form-card,
+.task-list-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.task-form-card input,
+.task-form-card textarea,
+.task-form-card select {
+    max-width: 100%;
+}
+
+.task-list-card .table-responsive {
+    max-width: 100%;
+}
+
+.task-title,
+.task-description,
+.task-metadata-value,
+.app-alert-message,
+.invalid-feedback {
+    overflow-wrap: anywhere;
+}
+
+.task-edit-card-heading > * {
+    min-width: 0;
+}
+
+/*
+Extra-Small Viewport Safeguards
+*/
+
+@media (max-width: 359.98px) {
+    .app-navbar .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .app-navbar .app-logo {
+        width: 30px;
+        height: 30px;
+    }
+
+    .task-list-header .btn {
+        width: 100%;
+    }
+
+    .title-help-row {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-empty-state {
+        padding: 2rem 0.75rem;
+    }
+}
+
+/*
+Keyboard Accessibility
+*/
+
+.app-skip-link:focus,
+.app-skip-link:active {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1100;
+    padding: 0.75rem 1rem;
+    color: #ffffff;
+    background-color: #182333;
+    border: 2px solid #90c2ff;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    font-weight: 600;
+}

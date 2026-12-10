@@ -23,12 +23,23 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
+    {{-- Keyboard accessibility --}}
+    <a
+        href="#main-content"
+        class="sr-only sr-only-focusable app-skip-link"
+    >
+        Skip to main content
+    </a>
+
     {{-- Shared application navigation --}}
     @include('partials.navbar')
 
     {{-- Shared application content --}}
-    <main id="main-content"
-        class="container py-4 flex-grow-1">
+    <main
+        id="main-content"
+        class="container py-4 flex-grow-1"
+        tabindex="-1"
+    >
 
         {{-- Centralized session notifications --}}
         <x-ui.flash-messages />
